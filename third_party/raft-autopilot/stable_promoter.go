@@ -37,16 +37,16 @@ func (_ *StablePromoter) FilterFailedServerRemovals(_ *Config, _ *State, failed 
 
 // CalculatePromotionsAndDemotions will return a list of all promotions and demotions to be done as well as the server id of
 // the desired leader. This particular interface implementation maintains a stable leader and will promote healthy servers
-// to voting status. It will never change the leader ID nor will it perform demotions.
+// to voting status unless they are configured as permanent non-voters. It will never change the leader ID nor perform demotions.
 func (_ *StablePromoter) CalculatePromotionsAndDemotions(c *Config, s *State) RaftChanges {
 	var changes RaftChanges
 
 	now := time.Now()
 	minStableDuration := s.ServerStabilizationTime(c)
-	for _, server := range s.Servers {
+	for id, server := range s.Servers {
 		// ignore staging state as they are not ready yet
-		if server.State == RaftNonVoter && server.Health.IsStable(now, minStableDuration) {
-			//changes.Promotions = append(changes.Promotions, id)
+		if !server.Server.PermanentNonVoter && server.State == RaftNonVoter && server.Health.IsStable(now, minStableDuration) {
+			changes.Promotions = append(changes.Promotions, id)
 		}
 	}
 

@@ -240,12 +240,13 @@ func (s *Server) autopilotServer(m serf.Member) (*autopilot.Server, error) {
 
 func (s *Server) autopilotServerFromMetadata(srv *serverParts) (*autopilot.Server, error) {
 	server := &autopilot.Server{
-		Name:        srv.Name,
-		ID:          raft.ServerID(srv.ID),
-		Address:     raft.ServerAddress(srv.Addr.String()),
-		Version:     srv.Build.String(),
-		RaftVersion: srv.RaftVersion,
-		Ext:         s.autopilotServerExt(srv),
+		Name:              srv.Name,
+		ID:                raft.ServerID(srv.ID),
+		Address:           raft.ServerAddress(srv.Addr.String()),
+		Version:           srv.Build.String(),
+		RaftVersion:       srv.RaftVersion,
+		PermanentNonVoter: srv.NonVoter,
+		Ext:               s.autopilotServerExt(srv),
 	}
 
 	switch srv.Status {

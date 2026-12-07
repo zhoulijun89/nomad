@@ -87,6 +87,10 @@ type Server struct {
 	RaftVersion int
 	IsLeader    bool
 
+	// PermanentNonVoter prevents the stable promoter from granting this
+	// server voting rights. Applications set this from their server config.
+	PermanentNonVoter bool `json:",omitempty"`
+
 	// The remaining fields are those that the promoter
 	// will fill in
 

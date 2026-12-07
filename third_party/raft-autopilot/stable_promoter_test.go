@@ -55,6 +55,15 @@ func TestStablePromoter_CalculatePromotionsAndDemotions(t *testing.T) {
 					StableSince: time.Now().Add(-11 * time.Second),
 				},
 			},
+			// configured permanent non-voter - will not promote
+			"10470d41-36b1-4e85-a474-7bc1c61a328c": {
+				Server: Server{PermanentNonVoter: true},
+				State:  RaftNonVoter,
+				Health: ServerHealth{
+					Healthy:     true,
+					StableSince: time.Now().Add(-11 * time.Second),
+				},
+			},
 			// unhealthy - will not promote
 			"f94f3090-cd4c-4bca-9e24-97fb0535b3a4": {
 				State: RaftNonVoter,

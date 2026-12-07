@@ -661,7 +661,7 @@ type ServerConfig struct {
 	// true, we ignore the leave, and rejoin the cluster on start.
 	RejoinAfterLeave bool `hcl:"rejoin_after_leave"`
 
-	// (Enterprise-only) NonVotingServer is whether this server will act as a
+	// NonVotingServer is whether this server will act as a
 	// non-voting member of the cluster to help provide read scalability.
 	NonVotingServer bool `hcl:"non_voting_server"`
 
